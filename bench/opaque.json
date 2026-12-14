@@ -1,0 +1,84 @@
+{
+  "window": [
+    1560,
+    992
+  ],
+  "steps": [
+    {
+      "control": {
+        "page": "processes",
+        "view": "apps",
+        "details": "closed",
+        "motion": "off",
+        "uiMotion": "off",
+        "pointerOutside": true
+      },
+      "capture": "apps"
+    },
+    {
+      "control": {
+        "view": "list"
+      },
+      "capture": "list"
+    },
+    {
+      "control": {
+        "wheel": {
+          "x": 400,
+          "y": 360,
+          "lines": -9
+        }
+      },
+      "capture": "scrolled"
+    },
+    {
+      "control": {
+        "dialog": "columns"
+      },
+      "capture": "dialog"
+    },
+    {
+      "control": {
+        "dismiss": true,
+        "page": "performance",
+        "device": "cpu",
+        "cpuMode": "overall"
+      },
+      "capture": "performance"
+    },
+    {
+      "control": {
+        "cpuMode": "logical"
+      },
+      "capture": "logical"
+    },
+    {
+      "control": {
+        "page": "settings",
+        "settingsSection": "animation"
+      },
+      "capture": "settings"
+    },
+    {
+      "control": {
+        "page": "processes",
+        "view": "apps",
+        "pointerOutside": true
+      },
+      "capture": "returned"
+    },
+    {
+      "probe": "size 820 640",
+      "capture": "compact"
+    },
+    {
+      "probe": "size 1560 992",
+      "capture": "restored"
+    }
+  ],
+  "run": {
+    "env": {
+      "ARGUS_GPUI_OPAQUE_WINDOW": "1"
+    }
+  }
+}

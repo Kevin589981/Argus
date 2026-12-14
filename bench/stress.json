@@ -1,0 +1,37 @@
+[
+  {
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    },
+    "repeat": [
+      {
+        "waitMs": 250,
+        "app": {
+          "page": "performance",
+          "device": "cpu",
+          "cpuMode": "overall",
+          "motion": "fluid",
+          "pointerOutside": true,
+          "uiMotion": "on"
+        }
+      },
+      {
+        "waitMs": 250,
+        "app": {
+          "page": "processes",
+          "view": "apps",
+          "details": "closed",
+          "motion": "fluid",
+          "pointerOutside": true,
+          "uiMotion": "on"
+        }
+      }
+    ],
+    "name": "switch"
+  }
+]

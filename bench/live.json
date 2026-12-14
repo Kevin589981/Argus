@@ -1,0 +1,69 @@
+[
+  {
+    "name": "list-0",
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    }
+  },
+  {
+    "name": "cpu-1",
+    "state": {
+      "page": "performance",
+      "device": "cpu",
+      "cpuMode": "overall",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    }
+  },
+  {
+    "name": "list-2",
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    }
+  },
+  {
+    "name": "cpu-3",
+    "state": {
+      "page": "performance",
+      "device": "cpu",
+      "cpuMode": "overall",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    }
+  },
+  {
+    "name": "list-4",
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    }
+  },
+  {
+    "seconds": 10,
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true,
+      "uiMotion": "on"
+    },
+    "name": "rest"
+  }
+]

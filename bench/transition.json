@@ -1,0 +1,53 @@
+{
+  "window": [
+    1100,
+    780
+  ],
+  "steps": [
+    {
+      "control": {
+        "page": "processes",
+        "view": "apps",
+        "details": "closed",
+        "motion": "off",
+        "uiMotion": "on",
+        "pointerOutside": true
+      },
+      "capture": "before"
+    },
+    {
+      "record": {
+        "name": "transition",
+        "ms": 2900
+      },
+      "wait": 820,
+      "settle": false
+    },
+    {
+      "control": {
+        "page": "performance",
+        "device": "cpu",
+        "cpuMode": "overall",
+        "pointerOutside": true
+      },
+      "wait": 640,
+      "settle": false
+    },
+    {
+      "control": {
+        "page": "processes",
+        "view": "apps",
+        "details": "closed",
+        "pointerOutside": true
+      },
+      "wait": 1630,
+      "settle": false
+    },
+    {
+      "control": {
+        "pointerOutside": true
+      },
+      "capture": "after"
+    }
+  ]
+}
