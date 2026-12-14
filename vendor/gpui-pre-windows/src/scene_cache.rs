@@ -3087,6 +3087,93 @@ mod tests {
     }
 
     #[::core::prelude::v1::test]
+    fn scroll_and_prefix_exchange_only_a_fully_overwritten_texture() -> Result<()> {
+        let devices = DirectXDevices::new()?;
+        let mut reference = hidden_renderer(&devices, 200, 100)?;
+        for background in [
+            WindowBackgroundAppearance::Transparent,
+            WindowBackgroundAppearance::Opaque,
+        ] {
+            for moving_chart in [false, true] {
+                let mut tested = hidden_renderer(&devices, 200, 100)?;
+                let renderer = &mut tested.renderer;
+                let mut original = None;
+                // A page slides in, settles, then changes just its translucent
+                // suffix. A cached moving frame can take an extra paint to
+                // settle after consecutive non-local changes.
+                for step in 0..7 {
+                    let moving = step == 1;
+                    let mut scene = Scene::default();
+                    scene.paint_revision = step + 1;
+                    let mut card = quad(0., 0.);
+                    card.bounds = card.content_mask.bounds;
+                    card.background =
+                        gpui::rgb([0x123456, 0x765432, 0x325476][step.min(2) as usize]).into();
+                    if moving || step == 5 {
+                        scene.scroll_regions.push(ScrollRegion {
+                            id: 7,
+                            clip: card.bounds,
+                            offset: point(
+                                ScaledPixels(if moving { 12. } else { 6. }),
+                                ScaledPixels(0.),
+                            ),
+                        });
+                    }
+                    scene.quads.push(card);
+                    if !moving || moving_chart {
+                        scene.animated_order = Some(1);
+                        scene.quads.push(Quad {
+                            order: 1,
+                            background: gpui::rgba(0x8844cc80).into(),
+                            ..quad(if step == 4 || step == 6 { 40. } else { 10. }, 10.)
+                        });
+                    }
+                    renderer.render(&scene, background, true, None)?;
+                    let r = renderer.resources.as_ref().unwrap();
+                    match step {
+                        0 => original = Some(r.prefix.clone().context("initial prefix")?),
+                        1 => {
+                            assert!(r.prefix.is_none() && r.prefix_view.is_none());
+                            let copy = r.scroll_copy.as_ref().context("scroll copy")?;
+                            assert_eq!(
+                                copy.matching_canvas(
+                                    r.frames.drawn,
+                                    matches!(background, WindowBackgroundAppearance::Opaque)
+                                )
+                                .map(|canvas| &canvas.texture),
+                                original.as_ref(),
+                            );
+                        }
+                        3 | 4 => {
+                            assert!(r.scroll_copy.is_none());
+                            assert!(r.prefix_view.is_some() && r.prefix_key.is_some());
+                            assert_eq!(r.prefix, original);
+                        }
+                        5 | 6 => {
+                            // This time only the suffix moves. Overwriting a
+                            // live prefix would bake the old suffix into it.
+                            assert_eq!(r.prefix, original);
+                            let copy = r.scroll_copy.as_ref().context("separate scroll copy")?;
+                            let opaque = matches!(background, WindowBackgroundAppearance::Opaque);
+                            let canvas = copy.matching_canvas(r.frames.drawn, opaque).unwrap();
+                            assert_ne!(Some(&canvas.texture), original.as_ref());
+                        }
+                        _ => {}
+                    }
+                    reference.renderer.resources.as_mut().unwrap().forget();
+                    let expected = reference.renderer.render_to_image(&scene, background)?;
+                    let actual = renderer.read_render_target()?;
+                    assert!(
+                        actual == expected,
+                        "frame {step}, moving chart {moving_chart}"
+                    );
+                }
+            }
+        }
+        Ok(())
+    }
+
+    #[::core::prelude::v1::test]
     fn static_scenes_and_hidden_trim_reclaim_cached_textures_and_buffers() -> Result<()> {
         use gpui::{ScrollRegion, size};
         use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx, CoUninitialize};
