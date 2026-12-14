@@ -46,6 +46,9 @@ and wide lists give row copies priority over chart backdrop patches. The first
 complete frame replaces the chart visuals in the same compositor transaction.
 Subsequent scrolling frames present their dirty rectangles on the flip chain.
 Stationary viewports resume chart composition at their settled offset.
+When a moving frame invalidates the full-window prefix, the scroll copy can
+reuse its texture. A complete prefix save can take the texture back once
+motion settles. Both transfers replace all pixels and discard the old snapshot.
 When the optional scroll texture runs out of memory, the completed frame is
 presented and a later scroll retries the allocation.
 

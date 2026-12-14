@@ -81,6 +81,29 @@ fn scroll_offset_changed(region: &ScrollRegion, old: Option<&ScrollRegion>) -> b
     old.map(|region| region.offset).unwrap_or_default() != region.offset
 }
 
+// Both copies belong to the same window and are discarded together on resize
+// or device replacement. Either texture can become the other after a full copy.
+pub(super) fn canvas_desc(target: &ID3D11Texture2D) -> D3D11_TEXTURE2D_DESC {
+    let mut desc = D3D11_TEXTURE2D_DESC::default();
+    unsafe { target.GetDesc(&mut desc) };
+    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE.0 as u32;
+    desc.MiscFlags = 0;
+    desc
+}
+
+impl DirectXResources {
+    pub(super) fn take_scroll_canvas(&mut self) -> Option<ID3D11Texture2D> {
+        // A sibling can repaint between two scroll steps. Keep the canvas
+        // that supplied the last frame so the next step can continue copying.
+        if matches!(self.last, Some(Last::Scrolled { .. })) {
+            return None;
+        }
+        let copy = self.scroll_copy.take()?;
+        self.recycle(Some(copy.ink));
+        Some(copy.canvas.texture)
+    }
+}
+
 fn canvas_allocated(result: windows::core::Result<()>) -> windows::core::Result<bool> {
     match result {
         Ok(()) => Ok(true),
@@ -425,6 +448,16 @@ impl DirectXRenderer {
         let r = self.resources.as_mut().context("resources missing")?;
         let opaque = matches!(background_appearance, WindowBackgroundAppearance::Opaque);
         let now = std::time::Instant::now();
+        // A whole paint invalidated the prefix, or a moving frame skipped
+        // saving it. Drop unused storage even when no scroll copy is needed.
+        let spare = if r.prefix_key.is_none()
+            && (note.moved || matches!(r.last, Some(Last::Whole { .. })))
+        {
+            r.prefix_view = None;
+            r.prefix.take()
+        } else {
+            None
+        };
         if r.scroll_copy_retry_at.is_some_and(|at| now < at) {
             return Ok(());
         }
@@ -481,17 +514,16 @@ impl DirectXRenderer {
         let current = previous.as_ref().is_some_and(|copy| {
             copy.frame != 0 && copy.frame + 1 == r.frames.drawn && copy.opaque == opaque
         });
-        let mut canvas = match previous {
-            Some(copy) => {
+        let starting = previous.is_none();
+        let mut canvas = match (previous, spare) {
+            (Some(copy), _) => {
                 r.recycle(Some(copy.ink));
                 copy.canvas
             }
-            None => unsafe {
+            (None, Some(texture)) => Canvas::new(texture),
+            (None, None) => unsafe {
                 let target = r.render_target.as_ref().context("render target missing")?;
-                let mut desc = D3D11_TEXTURE2D_DESC::default();
-                target.GetDesc(&mut desc);
-                desc.BindFlags = D3D11_BIND_SHADER_RESOURCE.0 as u32;
-                desc.MiscFlags = 0;
+                let desc = canvas_desc(target);
                 let mut canvas = None;
                 if !canvas_allocated(devices.device.CreateTexture2D(
                     &desc,
@@ -505,8 +537,6 @@ impl DirectXRenderer {
                     return Ok(());
                 }
                 let canvas = canvas.context("scroll copy texture")?;
-                // A static page can stop requesting frames before the deadline.
-                arm_scroll_copy_timer(self.hwnd, KEEP_AFTER_SCROLL);
                 if chart_composition::diagnostics() {
                     let bytes = u64::from(desc.Width) * u64::from(desc.Height) * 4;
                     println!(
@@ -516,6 +546,10 @@ impl DirectXRenderer {
                 Canvas::new(canvas)
             },
         };
+        if starting {
+            // A static page can stop requesting frames before the deadline.
+            arm_scroll_copy_timer(self.hwnd, KEEP_AFTER_SCROLL);
+        }
         let target = r.render_target.as_ref().context("render target missing")?;
         let full = u64::from(self.width) * u64::from(self.height);
         let before_save = self.work.copy_pixels;

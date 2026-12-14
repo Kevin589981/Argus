@@ -209,12 +209,9 @@ impl DirectXRenderer {
         } else {
             None
         };
-        // A frame over the cached prefix that follows compares with this one
-        // in full. Leaving an animated page also releases the full-window
-        // prefix texture and its snapshot so static pages do not retain them.
+        // The next cached frame compares with this one in full. Leave the
+        // invalidated texture for keep_scroll_copy to reuse or release.
         if revision != 0 {
-            r.prefix_view = None;
-            r.prefix = None;
             r.prefix_key = None;
             let prefix_ink = r.prefix_snapshot.take();
             r.recycle(prefix_ink);
@@ -985,19 +982,23 @@ impl DirectXRenderer {
     ) -> Result<()> {
         let devices = self.devices.as_ref().context("devices missing")?;
         let resources = self.resources.as_mut().context("resources missing")?;
+        // As motion settles the full prefix replaces the last scroll frame.
+        // A partial repair must keep the existing pixels outside its rectangle.
+        if dirty.is_none() && resources.prefix.is_none() {
+            resources.prefix = resources.take_scroll_canvas();
+        }
         let target = resources
             .render_target
             .as_ref()
             .context("render target missing")?;
         unsafe {
             if resources.prefix.is_none() {
-                let mut desc = D3D11_TEXTURE2D_DESC::default();
-                target.GetDesc(&mut desc);
-                desc.BindFlags = D3D11_BIND_SHADER_RESOURCE.0 as u32;
-                desc.MiscFlags = 0;
+                let desc = scroll_copy::canvas_desc(target);
                 devices
                     .device
                     .CreateTexture2D(&desc, None, Some(&mut resources.prefix))?;
+            }
+            if resources.prefix_view.is_none() {
                 devices.device.CreateShaderResourceView(
                     resources.prefix.as_ref().context("prefix texture")?,
                     None,
