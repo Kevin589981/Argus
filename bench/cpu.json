@@ -1,0 +1,23 @@
+[
+  {
+    "name": "cpu",
+    "state": {
+      "page": "performance",
+      "device": "cpu",
+      "cpuMode": "overall",
+      "motion": "fluid",
+      "pointerOutside": true
+    },
+    "repeat": [
+      {
+        "app": {
+          "sample": {
+            "at": 0,
+            "set": {}
+          }
+        },
+        "waitMs": 1000
+      }
+    ]
+  }
+]

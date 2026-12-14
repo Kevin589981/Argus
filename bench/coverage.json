@@ -1,0 +1,7 @@
+[
+  {"name":"list","state":{"page":"processes","view":"list","motion":"off","uiMotion":"off","pointerOutside":true}},
+  {"name":"columns","state":{"dialog":"columns","pointerOutside":true}},
+  {"name":"logical","state":{"dismiss":true,"page":"performance","device":"cpu","cpuMode":"logical","motion":"off","pointerOutside":true}},
+  {"name":"settings","state":{"page":"settings","settingsSection":"motion","pointerOutside":true}},
+  {"name":"hidden","hidden":true}
+]

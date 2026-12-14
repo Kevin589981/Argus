@@ -1,0 +1,363 @@
+[
+  {
+    "name": "list",
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true
+    },
+    "repeat": [
+      {
+        "app": {
+          "sample": {
+            "at": 0,
+            "set": {}
+          }
+        },
+        "waitMs": 1000
+      }
+    ]
+  },
+  {
+    "name": "cpu",
+    "state": {
+      "page": "performance",
+      "device": "cpu",
+      "cpuMode": "overall",
+      "motion": "fluid",
+      "pointerOutside": true
+    },
+    "repeat": [
+      {
+        "app": {
+          "sample": {
+            "at": 0,
+            "set": {}
+          }
+        },
+        "waitMs": 1000
+      }
+    ]
+  },
+  {
+    "name": "return",
+    "state": {
+      "page": "processes",
+      "view": "apps",
+      "details": "closed",
+      "motion": "fluid",
+      "pointerOutside": true
+    },
+    "repeat": [
+      {
+        "app": {
+          "sample": {
+            "at": 0,
+            "set": {}
+          }
+        },
+        "waitMs": 1000
+      }
+    ]
+  },
+  {
+    "name": "scroll",
+    "state": {
+      "page": "processes",
+      "view": "list",
+      "details": "closed",
+      "motion": "off",
+      "pointerOutside": true
+    },
+    "repeat": [
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": -3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "sample": {
+            "at": 0,
+            "set": {}
+          }
+        },
+        "waitMs": 0
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "wheel": {
+            "x": 400,
+            "y": 360,
+            "lines": 3
+          },
+          "passive": true
+        },
+        "waitMs": 16
+      },
+      {
+        "app": {
+          "sample": {
+            "at": 0,
+            "set": {}
+          }
+        },
+        "waitMs": 0
+      }
+    ]
+  },
+  {
+    "name": "hidden",
+    "hidden": true
+  }
+]

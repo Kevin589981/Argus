@@ -1,0 +1,11 @@
+windows,localMemoryAdapters,hwndSwapChain,pair,side,mode,phase,sha256,width,height,dpi,sampleMs,privateWSMiB,privateMiB,gpuLocalMiB,gpuNonLocalMiB,cpuPercent,gpuPercent,systemBusyPercent,fps,frameP95ms,over50ms,depthCreatedSincePreviousEnd
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,b,default,0-list,922e39ac479f405d0adbf1a7db94f272dde068aab2441ccb7d0ec14bd51ac7cf,3120,1984,192,2173.2702,83.0508,102.0195,89.8984,0,0.2696,14.3016,15.6124,,,,
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,b,default,1-cpu,922e39ac479f405d0adbf1a7db94f272dde068aab2441ccb7d0ec14bd51ac7cf,3120,1984,192,2162.3674,106.6953,126.8945,91.168,0,0.5871,26.416,14.9254,,,,
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,b,default,2-return,922e39ac479f405d0adbf1a7db94f272dde068aab2441ccb7d0ec14bd51ac7cf,3120,1984,192,2176.1546,131.2188,151.5391,91.3672,0,0.5385,14.6339,10.7416,,,,
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,b,default,3-scroll,922e39ac479f405d0adbf1a7db94f272dde068aab2441ccb7d0ec14bd51ac7cf,3120,1984,192,2185.5598,161.3633,181.9727,116.0039,0,2.5022,23.4785,14.9487,,,,
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,b,default,4-hidden,922e39ac479f405d0adbf1a7db94f272dde068aab2441ccb7d0ec14bd51ac7cf,3120,1984,192,2188.3866,106.668,126.668,66.7695,0,0,0,14.1644,,,,
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,n,default,0-list,f0868f6f2f0066641ed0953fc41ab7f43b085a92745fa0e372f467707eb98de0,3120,1984,192,2197.5315,85.1602,104.543,89.6953,0,0.6221,14.0449,11.032,,,,none
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,n,default,1-cpu,f0868f6f2f0066641ed0953fc41ab7f43b085a92745fa0e372f467707eb98de0,3120,1984,192,2193.957,106.6406,127.207,91.7578,0,0.5341,25.7461,10.5333,,,,none
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,n,default,2-return,f0868f6f2f0066641ed0953fc41ab7f43b085a92745fa0e372f467707eb98de0,3120,1984,192,2192.0436,131.5234,152.3672,89.8594,0,0.4455,14.3432,10.5169,,,,none
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,n,default,3-scroll,f0868f6f2f0066641ed0953fc41ab7f43b085a92745fa0e372f467707eb98de0,3120,1984,192,2174.8062,112.8594,133.7891,114.3008,0,0.943,24.036,21.2013,,,,none
+10.0.26200,Intel(R) Iris(R) Xe Graphics,false,1,n,default,4-hidden,f0868f6f2f0066641ed0953fc41ab7f43b085a92745fa0e372f467707eb98de0,3120,1984,192,2202.0286,104.8516,124.8516,65.1445,0,0,0,13.6525,,,,none
